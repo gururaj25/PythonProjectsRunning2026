@@ -1,0 +1,23 @@
+```text
+# ============================================================
+# Multilingual Audio Transcription Pipeline
+# ============================================================
+
+# Speech-to-text
+faster-whisper
+
+# Web GUI
+streamlit
+
+# Ollama REST API
+requests
+
+# Batch progress
+tqdm
+
+# Word/DOCX output
+python-docx
+
+# Optional: useful for environment/version diagnostics
+packaging
+```
