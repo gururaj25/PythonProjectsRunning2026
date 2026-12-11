@@ -1,0 +1,96 @@
+app:
+  name: "Audio Intelligence"
+  data_root: "C:/Projects/trialExample/AudioIntelligence/Data"
+  language_default: "auto"
+
+paths:
+  audio_original: "{data_root}/AudioLibrary/Original"
+  audio_processed: "{data_root}/AudioLibrary/Processed"
+  transcripts: "{data_root}/Transcripts"
+  translations: "{data_root}/Translations"
+  subtitles: "{data_root}/Subtitles"
+  reports: "{data_root}/Reports"
+  discovery: "{data_root}/Discovery"
+  database: "{data_root}/Database/audio_intel.db"
+  logs: "{data_root}/Logs"
+  models: "{data_root}/Models"
+  youtube: "{data_root}/YouTubeLibrary"
+
+discovery:
+  user_agent: "AudioIntelBot/1.0 (+local research)"
+  crawl_delay_sec: 1.0
+  max_concurrency: 3
+  max_depth: 3
+  request_timeout_sec: 20
+  respect_robots_txt: true
+  same_domain_only: true
+  follow_sitemaps: true
+  max_pages: 500
+  audio_extensions: [".mp3", ".wav", ".m4a", ".aac", ".ogg", ".opus", ".flac", ".wma"]
+
+download:
+  concurrency: 2
+  chunk_size: 65536
+  max_retries: 5
+  backoff_base_sec: 2.0
+  verify_sha256: true
+  allow_resume: true
+
+transcription:
+  engine: "faster-whisper"
+  model_size: "small"
+  fast_model_size: "base"
+  two_pass: true
+  quality_threshold: 60
+  language_confidence_threshold: 0.60
+  device: "cpu"
+  compute_type: "int8"
+  beam_size: 5
+  vad_filter: true
+  download_model_root: "{data_root}/Models"
+  allow_model_download: false
+  condition_on_previous_text: false
+  word_timestamps: false
+  glossary_file: ""
+  initial_prompt: ""
+
+translation:
+  provider: "ollama"
+  ollama:
+    endpoint: "http://127.0.0.1:11434"
+    model: "qwen2.5:7b-instruct"
+  openai:
+    endpoint: "https://api.openai.com/v1"
+    model: "gpt-4o-mini"
+    api_key_env: "OPENAI_API_KEY"
+  target_languages: ["English", "Hindi", "Kannada"]
+  batch_paragraphs: 8
+  glossary_file: ""
+
+qa:
+  min_transcript_chars: 80
+  min_speech_ratio: 0.25
+  min_segment_duration: 0.5
+  quality_threshold: 60
+
+proxy:
+  http: ""
+  https: ""
+
+youtube:
+  enabled: true
+  output_dir: "{data_root}/YouTubeLibrary"
+  default_mode: "audio"
+  audio_format: "mp3"
+  video_format: "mp4"
+  preferred_resolution: "1080"
+  max_concurrent_downloads: 2
+  retry_attempts: 3
+  skip_existing: true
+  download_subtitles: false
+  subtitle_languages: ["en"]
+
+logging:
+  level: "INFO"
+  rotate_mb: 5
+  keep_files: 5
